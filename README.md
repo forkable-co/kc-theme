@@ -1,0 +1,69 @@
+# kc-theme — the forkable suite's Keycloak login theme
+
+A [Keycloakify](https://keycloakify.dev) theme that renders Keycloak's login
+pages with the shared suite kit ([`@forkable-co/ui`](https://www.npmjs.com/package/@forkable-co/ui))
+and design tokens (`@forkable-co/tokens`), so the suite sign-in reads like the
+rest of the product rather than stock PatternFly.
+
+It is the identity engine's front door for the suite (see the
+[identity architecture](https://github.com/forkable-co/0-contrib/blob/main/docs/identity-architecture.md)):
+Keycloak is the IdP, this is its theme.
+
+## What's here
+
+A React theme, not a CSS patch. Each Keycloak page is a React component built
+against the real `kcContext`, so the markup is ours and the kit styles it
+directly — nothing is layered on top of PatternFly and nothing breaks silently
+across Keycloak upgrades.
+
+- **Theme name:** `forkable` (set `loginTheme=forkable` on the realm).
+- **Pages rebuilt with the kit:** **login** (`login.ftl`) first. Every other
+  auth page still renders — it falls back to Keycloakify's default template +
+  CSS — so the whole flow works while pages are branded one at a time.
+- **Scope:** login theme only. Account and admin consoles stay default.
+
+## How it ships
+
+Keycloakify builds a theme JAR; the [`Dockerfile`](./Dockerfile) bakes it into a
+Keycloak image (`FROM quay.io/keycloak/keycloak:26.8.4`, JAR into
+`/opt/keycloak/providers/`). Themes load at runtime, so no `kc.sh build` step is
+needed. The suite umbrella chart points its `keycloakx` subchart at this image
+and sets the realm's `loginTheme`.
+
+Published on a `vX.Y.Z` tag to **`ghcr.io/forkable-co/kc-theme`** (see
+[`release.yml`](./.github/workflows/release.yml)).
+
+## Develop
+
+```sh
+npm install
+npm run dev          # preview pages in the browser with mock kcContext
+npm run build-keycloak-theme   # TypeScript + Vite + the theme JARs (needs a JDK + Maven)
+```
+
+`npm run dev` renders a page from a mocked `kcContext`; uncomment the block in
+`src/main.tsx` to choose which page. The build emits
+`dist_keycloak/keycloak-theme-for-kc-*.jar` — for Keycloak 26 use the
+`all-other-versions` JAR (what the Dockerfile copies).
+
+### Build the image locally
+
+```sh
+docker build -t ghcr.io/forkable-co/kc-theme:dev .
+```
+
+## Layout
+
+```
+src/login/
+  KcPage.tsx      route each pageId → our page (login) or the default fallback
+  Template.tsx    the page shell: suite card, wordmark, greeting, KC messages
+  pages/Login.tsx the sign-in form, posting the fields KC's authenticator expects
+  theme.css       tokens + kit CSS + the login shell's own layout
+vite.config.ts    themeName "forkable"
+Dockerfile        Keycloak 26.8.4 + the theme JAR
+```
+
+## Licence
+
+MPL-2.0.

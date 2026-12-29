@@ -1,0 +1,40 @@
+name: CI
+
+# Validate that the Keycloakify theme still builds (TypeScript + Vite + the
+# Maven-assembled theme JARs). Nothing is published here — releasing the Keycloak
+# image is release.yml's job, on a tag.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-theme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # Keycloakify assembles the theme JAR with Maven; a JDK + Maven are needed.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build-keycloak-theme
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keycloak-theme-jars
+          path: dist_keycloak/keycloak-theme-*.jar
+          if-no-files-found: error

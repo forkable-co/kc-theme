@@ -1,0 +1,46 @@
+{
+    "name": "@forkable-co/kc-theme",
+    "version": "0.1.0",
+    "description": "The forkable suite's Keycloak login theme — a React (Keycloakify) theme that renders Keycloak's login pages with the shared suite kit (@forkable-co/ui).",
+    "license": "MPL-2.0",
+    "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/forkable-co/kc-theme.git"
+    },
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc && vite build",
+        "build-keycloak-theme": "npm run build && keycloakify build",
+        "format": "prettier . --write",
+        "lint": "eslint ."
+    },
+    "dependencies": {
+        "@forkable-co/tokens": "^0.3.0",
+        "@forkable-co/ui": "^0.11.0",
+        "keycloakify": "^11.16.8",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.15.0",
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
+        "@typescript-eslint/eslint-plugin": "^8.15.0",
+        "@typescript-eslint/parser": "^8.15.0",
+        "@vitejs/plugin-react": "^4.3.4",
+        "eslint": "^9.15.0",
+        "eslint-config-prettier": "^9.1.0",
+        "eslint-plugin-react": "^7.37.2",
+        "eslint-plugin-react-hooks": "^5.0.0",
+        "eslint-plugin-react-refresh": "^0.4.14",
+        "globals": "^15.12.0",
+        "prettier": "3.3.1",
+        "typescript": "^5.6.0",
+        "typescript-eslint": "^8.15.0",
+        "vite": "^5.4.0"
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    }
+}
