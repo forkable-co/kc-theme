@@ -57,6 +57,16 @@ body {
 .kc-brand__greeting {
     font-size: 0.95rem;
     color: var(--muted);
+    /* Fixed row height + vertical centering: the greeting cycles through
+       languages, and non-Roman scripts (CJK, Arabic, Devanagari, Thai…) have
+       taller line boxes that would otherwise push the layout up and down on each
+       swap. Pinning the row keeps the card perfectly still. */
+    height: 2em;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
 
 /* ── Card interior ────────────────────────────────────────────────────────── */
