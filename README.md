@@ -1,4 +1,14 @@
-# kc-theme — the forkable suite's Keycloak login theme
+<p align="center">
+  <img src=".github/banner.svg" alt="kc-theme — login theme" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/login%20theme-7c3aed?style=flat-square&labelColor=7c3aed" alt="login theme">&nbsp;
+  <img src="https://img.shields.io/badge/license-MPL--2.0-2563eb?style=flat-square" alt="MPL-2.0">&nbsp;
+  <img src="https://img.shields.io/badge/deploy-self--hosted-16a34a?style=flat-square" alt="self-hosted">&nbsp;
+  <img src="https://img.shields.io/badge/stack-React%20·%20Keycloakify-475569?style=flat-square" alt="React · Keycloakify">&nbsp;
+  <a href="https://github.com/forkable-co/suite"><img src="https://img.shields.io/badge/%E2%AC%A2%20forkable%20suite-7c3aed?style=flat-square&labelColor=0b1020" alt="part of the forkable suite"></a>
+</p>
 
 A [Keycloakify](https://keycloakify.dev) theme that renders Keycloak's login
 pages with the shared suite kit ([`@forkable-co/ui`](https://www.npmjs.com/package/@forkable-co/ui))
@@ -67,3 +77,9 @@ Dockerfile        Keycloak 26.8.4 + the theme JAR
 ## Licence
 
 MPL-2.0.
+
+## Part of the forkable suite
+
+`kc-theme` is one piece of the **[forkable suite](https://github.com/forkable-co/suite)** — a self-hostable alternative to Microsoft&nbsp;365 / Google&nbsp;Workspace, built for NGOs and the social sector. One sign-in (Keycloak), one content plane (file0), your server.
+
+[suite](https://github.com/forkable-co/suite) · [gateway](https://github.com/forkable-co/gateway) · [id0](https://github.com/forkable-co/id0) · [file0](https://github.com/forkable-co/file0) · [word0](https://github.com/forkable-co/word0) · [grid0](https://github.com/forkable-co/grid0) · [pdf0](https://github.com/forkable-co/pdf0) · [plan0](https://github.com/forkable-co/plan0) · [type0](https://github.com/forkable-co/type0)
