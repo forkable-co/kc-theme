@@ -15,7 +15,7 @@ export default function LoginPassword(
 ) {
     const { kcContext, i18n, Template } = props;
 
-    const { realm, url, messagesPerField } = kcContext;
+    const { realm, url, auth, messagesPerField } = kcContext;
 
     const { msg, msgStr } = i18n;
 
@@ -42,6 +42,38 @@ export default function LoginPassword(
                     return true;
                 }}
             >
+                {auth?.showUsername && auth.attemptedUsername && (
+                    // Identity-first: make it clear WHICH account this password is for
+                    // (the email entered on the previous step), with a way back — so it
+                    // reads like a deliberate step, not a stray password box.
+                    <div
+                        style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            gap: "0.75rem",
+                            margin: "0 0 1.25rem",
+                            padding: "0.5rem 0.75rem",
+                            border: "1px solid var(--line, #d4d4d8)",
+                            borderRadius: "8px",
+                            background: "var(--surface-2, #f4f4f5)",
+                            fontSize: "0.9rem"
+                        }}
+                    >
+                        <span
+                            style={{ fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+                            title={auth.attemptedUsername}
+                        >
+                            {auth.attemptedUsername}
+                        </span>
+                        {!auth.showResetCredentials && (
+                            <a className="kc-link" href={url.loginRestartFlowUrl} style={{ flexShrink: 0 }}>
+                                {msgStr("restartLoginTooltip")}
+                            </a>
+                        )}
+                    </div>
+                )}
+
                 <Field label={msg("password")} error={passwordError}>
                     {fieldProps => (
                         <TextField
